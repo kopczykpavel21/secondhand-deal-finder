@@ -12,7 +12,7 @@ const SUGGESTIONS = [
   'kolo horské',
   'zimní bunda',
   'MacBook Pro',
-  'PlayStation 5',
+  'kávovar',
   'dětský kočárek',
 ];
 

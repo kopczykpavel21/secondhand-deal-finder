@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Z druhé ruky',
-  description: 'Prohledáme Bazoš, Sbazar a Vinted najednou a seřadíme výsledky podle skutečné hodnoty.',
+  description: 'Jedno hledání na Bazoši, Sbazaru i Vintedu – nejvýhodnější nabídky uvidíte jako první.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Z druhé ruky',
-    description: 'Prohledáme Bazoš, Sbazar a Vinted najednou a seřadíme výsledky podle skutečné hodnoty.',
+    description: 'Jedno hledání na Bazoši, Sbazaru i Vintedu – nejvýhodnější nabídky uvidíte jako první.',
     type: 'website',
     locale: 'cs_CZ',
   },

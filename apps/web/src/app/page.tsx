@@ -13,6 +13,15 @@ import { FeedbackModal } from '@/components/FeedbackModal';
 
 const PAGE_SIZE = 25;
 const FETCH_LIMIT = 50;
+/**
+ * Sister sites for other countries, linked from the footer. Only list a country
+ * after checking that its live site shows listings from at least two sources
+ * (4 Dec 2026: Poland passed; Germany, Austria and Greece showed Vinted only).
+ */
+const OTHER_COUNTRIES = [
+  { flag: '🇵🇱', name: 'Polsko', href: 'https://secondhand-deal-finder-web-pl.vercel.app' },
+];
+
 const DISMISSED_KEY = 'sdf-dismissed';
 const MAX_DISMISSED = 500;
 
@@ -34,7 +43,7 @@ function saveDismissed(ids: Set<string>) {
 
 export default function HomePage() {
   const { state, search } = useSearch();
-  const [filters, setFilters] = useState<SearchFilters>({ sortBy: 'most_relevant' });
+  const [filters, setFilters] = useState<SearchFilters>({ sortBy: 'best_deal' });
   const [currentQuery, setCurrentQuery] = useState('');
   const [debugMode, setDebugMode] = useState(false);
   const [page, setPage] = useState(0);
@@ -118,7 +127,7 @@ export default function HomePage() {
             Z druhé ruky
           </h1>
           <p className="mt-2 text-slate-500 text-base sm:text-lg max-w-md mx-auto">
-            Prohledáme Bazoš, Sbazar a Vinted najednou a seřadíme výsledky podle skutečné hodnoty.
+            Jedno hledání na Bazoši, Sbazaru i Vintedu – nejvýhodnější nabídky uvidíte jako první.
           </p>
         </div>
 
@@ -299,8 +308,26 @@ export default function HomePage() {
         )}
       </main>
 
-      <footer className="text-center text-xs text-slate-400 pb-8">
-        Secondhand Deal Finder · MVP · Data ze třetích stran, pouze pro informaci
+      <footer className="text-center text-xs text-slate-400 pb-8 space-y-3">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span>Také v dalších zemích:</span>
+          {OTHER_COUNTRIES.map((c) => (
+            <a
+              key={c.href}
+              href={c.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-slate-200 rounded-full text-slate-600 hover:border-brand-400 hover:text-brand-600 transition-colors"
+            >
+              <span aria-hidden="true">{c.flag}</span>
+              {c.name}
+              <span className="px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold uppercase tracking-wide">
+                beta
+              </span>
+            </a>
+          ))}
+        </div>
+        <p>Secondhand Deal Finder · MVP · Data ze třetích stran, pouze pro informaci</p>
       </footer>
 
       {/* Floating feedback button */}

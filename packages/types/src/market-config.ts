@@ -168,7 +168,7 @@ export const czMarket: MarketConfig = {
     'kolo horské',
     'zimní bunda',
     'MacBook Pro',
-    'PlayStation 5',
+    'kávovar',
     'dětský kočárek',
   ],
   texts: {
@@ -176,7 +176,7 @@ export const czMarket: MarketConfig = {
     title: 'Secondhand Deal Finder',
     description: 'Najdeme nejlepší secondhand nabídky napříč bazary a seřadíme je podle skutečné hodnoty.',
     heroBadge: 'Beta · Bazoš · Sbazar · Vinted',
-    tagline: 'Najdeme nejlepší nabídky napříč bazary a seřadíme je podle skutečné hodnoty.',
+    tagline: 'Jedno hledání na Bazoši, Sbazaru i Vintedu – nejvýhodnější nabídky uvidíte jako první.',
     searchPlaceholder: 'Co hledáte? Např. iPhone 13, kolo, zimní bunda...',
     emptyStateTitle: 'Napište co hledáte',
     emptyStateBody: 'Prohledáme Bazoš, Sbazar a Vinted najednou.',
