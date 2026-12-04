@@ -42,7 +42,10 @@ export function buildCzechAdapters(options: {
   if (process.env.ENABLE_TIPCARS === 'true') adapters.unshift(new TipCarsAdapter());
 
   if (process.env.ENABLE_SBAZAR !== 'false') adapters.push(new SbazarAdapter());
-  if (process.env.ENABLE_AUKRO !== 'false') adapters.push(new AukroAdapter());
+  // Opt-in: Aukro serves a Cloudflare bot challenge to requests from cloud
+  // hosting (Vercel, Railway — observed Nov–Dec 2026) but answers ordinary home
+  // connections normally. Set ENABLE_AUKRO=true when running locally.
+  if (process.env.ENABLE_AUKRO === 'true') adapters.push(new AukroAdapter());
   if (process.env.ENABLE_FACEBOOK === 'true') adapters.push(new FacebookAdapter());
 
   if (!options.limiter) return adapters;

@@ -21,3 +21,6 @@ apps/*/figures/
 
 # Build artifacts
 *.tsbuildinfo
+
+# Local editor / assistant settings
+.claude/

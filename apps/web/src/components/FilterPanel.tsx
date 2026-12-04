@@ -13,7 +13,6 @@ interface FilterPanelProps {
 const SOURCES: { id: Source; label: string; badge: string }[] = [
   { id: 'bazos',  label: 'Bazoš',  badge: 'full' },
   { id: 'vinted', label: 'Vinted', badge: 'partial' },
-  { id: 'aukro',  label: 'Aukro',  badge: 'partial' },
 ];
 
 export const SORT_OPTIONS: { id: SortOption; label: string; hint?: string }[] = [
