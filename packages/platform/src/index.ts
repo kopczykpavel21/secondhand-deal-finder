@@ -12,6 +12,7 @@ export {
   type SaveFeedbackInput,
 } from './feedback-store';
 export { checkRateLimit, type RateLimitInput, type RateLimitResult } from './rate-limit';
+export { fetchAllowedListingPage, isAllowedListingUrl } from './safe-fetch';
 export {
   createSourceConcurrencyLimiter,
   SourceConcurrencyLimiter,

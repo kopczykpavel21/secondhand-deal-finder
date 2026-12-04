@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { fetchAllowedListingPage, isAllowedListingUrl } from '@sdf/platform';
 
 const FETCH_HEADERS = {
   'User-Agent':
@@ -91,19 +92,18 @@ export async function GET(req: NextRequest) {
 
   // Basic safety check — only allow known marketplace domains
   const allowed = ['bazos.cz', 'aukro.cz', 'vinted.cz', 'sbazar.cz', 'facebook.com'];
-  const isAllowed = allowed.some((d) => url.includes(d));
+  const isAllowed = isAllowedListingUrl(url, allowed);
   if (!isAllowed) {
     return NextResponse.json({ error: 'Domain not allowed' }, { status: 403 });
   }
 
   try {
-    const res = await fetch(url, {
+    const res = await fetchAllowedListingPage(url, allowed, {
       headers: FETCH_HEADERS,
       signal: AbortSignal.timeout(12_000),
-      redirect: 'follow',
     });
 
-    if (!res.ok) {
+    if (!res || !res.ok) {
       return NextResponse.json({ description: null });
     }
 
