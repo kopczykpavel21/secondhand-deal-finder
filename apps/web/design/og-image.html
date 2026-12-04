@@ -1,0 +1,104 @@
+<!--
+  Source of apps/web/public/og-image.png (1200x630 link-preview card).
+  Regenerate: render this file at 1200x630 in any Chromium-based browser and
+  save a PNG screenshot over public/og-image.png.
+-->
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #075985 0%, #0284c7 55%, #0ea5e9 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  /* soft decorative circles */
+  .blob { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.07); }
+  .b1 { width: 520px; height: 520px; right: -140px; top: -180px; }
+  .b2 { width: 360px; height: 360px; right: 120px; bottom: -220px; }
+
+  .wrap { position: absolute; inset: 0; padding: 64px 72px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand svg { width: 92px; height: 92px; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.18)); }
+  .brand h1 { font-size: 84px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+
+  .lead { margin-top: 30px; font-size: 40px; font-weight: 500; line-height: 1.25; max-width: 980px; }
+  .lead b { font-weight: 800; }
+
+  .search {
+    margin-top: 40px; width: 760px; height: 84px; border-radius: 22px; background: #fff;
+    display: flex; align-items: center; padding: 0 14px 0 28px; gap: 18px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.22);
+  }
+  .search .q { flex: 1; font-size: 32px; color: #0f172a; font-weight: 500; }
+  .search .q span { color: #94a3b8; font-weight: 400; }
+  .search .btn {
+    height: 58px; padding: 0 30px; border-radius: 15px; background: #0284c7; color: #fff;
+    font-size: 26px; font-weight: 700; display: flex; align-items: center;
+  }
+
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+  .chips { display: flex; gap: 12px; }
+  .chip {
+    font-size: 24px; font-weight: 700; padding: 10px 20px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.35);
+  }
+  .chip.free { background: #fbbf24; color: #1e3a5f; border-color: #fbbf24; }
+  .url { font-size: 24px; font-weight: 600; opacity: 0.92; }
+
+  /* score badge, like the result cards on the site */
+  .score {
+    position: absolute; right: 84px; top: 250px; width: 210px; height: 210px; border-radius: 50%;
+    background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  }
+  .score .ring {
+    position: absolute; inset: 16px; border-radius: 50%;
+    background: conic-gradient(#22c55e 0 92%, #e2e8f0 92% 100%);
+    -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%);
+            mask: radial-gradient(circle, transparent 62%, #000 63%);
+  }
+  .score .n { font-size: 64px; font-weight: 800; color: #16a34a; line-height: 1; }
+  .score .l { font-size: 22px; font-weight: 700; color: #16a34a; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <rect width="512" height="512" rx="112" fill="#ffffff"/>
+        <circle cx="220" cy="210" r="100" fill="none" stroke="#0284c7" stroke-width="44"/>
+        <line x1="292" y1="282" x2="390" y2="380" stroke="#0284c7" stroke-width="44" stroke-linecap="round"/>
+        <circle cx="340" cy="150" r="52" fill="#fbbf24"/>
+        <text x="340" y="166" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="48" fill="#1e3a5f">Kč</text>
+      </svg>
+      <h1>Z druhé ruky</h1>
+    </div>
+
+    <p class="lead">Jedno hledání na <b>Bazoši, Sbazaru i Vintedu</b> –<br>nejvýhodnější nabídky uvidíte jako první.</p>
+
+    <div class="search">
+      <div class="q">kávovar<span>&nbsp;&nbsp;·&nbsp;&nbsp;dárky z druhé ruky</span></div>
+      <div class="btn">Hledat</div>
+    </div>
+
+    <div class="foot">
+      <div class="chips">
+        <div class="chip">Bazoš</div>
+        <div class="chip">Sbazar</div>
+        <div class="chip">Vinted</div>
+        <div class="chip free">Zdarma</div>
+      </div>
+      <div class="url">secondhand-deal-finder-web.vercel.app</div>
+    </div>
+  </div>
+
+  <div class="score"><div class="ring"></div><div class="n">92</div><div class="l">Výborné</div></div>
+</body>
+</html>
