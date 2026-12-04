@@ -5,7 +5,6 @@ import {
   AukroAdapter,
   BazosAdapter,
   FacebookAdapter,
-  FlerAdapter,
   KleinanzeigeAdapter,
   MockAdapter,
   OlxAdapter,
@@ -44,7 +43,6 @@ export function buildCzechAdapters(options: {
 
   if (process.env.ENABLE_SBAZAR !== 'false') adapters.push(new SbazarAdapter());
   if (process.env.ENABLE_AUKRO !== 'false') adapters.push(new AukroAdapter());
-  if (process.env.ENABLE_FLER !== 'false') adapters.push(new FlerAdapter());
   if (process.env.ENABLE_FACEBOOK === 'true') adapters.push(new FacebookAdapter());
 
   if (!options.limiter) return adapters;

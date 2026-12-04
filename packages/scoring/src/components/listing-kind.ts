@@ -6,14 +6,14 @@
  * Two kinds of evidence:
  *  1. The marketplace's own category (listing.category: Sbazar, Aukro,
  *     Sprzedajemy, the Bazoš section). Language-independent and reliable.
- *  2. Words in the title — for sources without categories (Vinted, Fler) and
+ *  2. Words in the title — for sources without categories (Vinted) and
  *     as a backup. Vinted shows cross-border listings, so the word lists mix
  *     Czech, Slovak, Polish, German and English.
  *
  * What counts as "around the product" depends on the search:
  *  - Car search ("škoda octavia", "porsche 911"): parts, toys/models, merch,
  *    any category that is not a vehicle category, and every listing from a
- *    site that sells no cars (Vinted, Fler).
+ *    site that sells no cars (Vinted).
  *  - Device search ("iphone 13", "playstation 5"): accessories, repair parts,
  *    toys, and games when the query is just the console.
  *  - Anything else: part/accessory categories only when they are NOT most of
@@ -269,9 +269,10 @@ const VEHICLE_CATEGORY_RE =
   /\b(osobni automobil|osobni auta|autobazar|ostatni auta|bourana auta|veteran|do 3 5 t|uzitkov|dodavk|kamiony|tahace|ctyrkolk|motork|motocykl|skutr|samochody|osobowe|pkw|automobily|ostatni vyrobci)|^auto$/;
 const CATEGORY_VEHICLE_BRANDS = new Set([...VEHICLE_BRANDS, 'mini', 'smart', 'alfa', 'land', 'mercedes']);
 
-/** Sites that list no vehicles, or no phones/consoles (Fler is handmade goods). */
-const NO_VEHICLE_SOURCES = new Set<Source>(['vinted', 'fler']);
-const NO_DEVICE_SOURCES = new Set<Source>(['fler']);
+/** Sites that list no vehicles. */
+const NO_VEHICLE_SOURCES = new Set<Source>(['vinted']);
+/** Sites that list no phones/consoles. None at present. */
+const NO_DEVICE_SOURCES = new Set<Source>([]);
 
 function normalizeCategorySegment(segment: string): string {
   return stripDiacritics(segment.toLowerCase())

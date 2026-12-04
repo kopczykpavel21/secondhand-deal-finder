@@ -72,7 +72,7 @@ const SORT_META: Record<SortOption, SortMeta> = {
   },
   safest: {
     headline: 'Nejdůvěryhodnější',
-    note: 'Pořadí určuje hodnocení prodávajícího. Bazoš a Fler tato data neposkytují — jejich inzeráty se zobrazí na konci.',
+    note: 'Pořadí určuje hodnocení prodávajícího. Bazoš tato data neposkytuje — jejich inzeráty se zobrazí na konci.',
     orderByLabel: 'Hodnocení prodávajícího (nejvyšší nahoře)',
   },
 };

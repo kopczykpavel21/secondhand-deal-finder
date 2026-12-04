@@ -30,11 +30,6 @@ const SOURCE_META: Record<
     color: 'bg-rose-50 text-rose-700 border-rose-200',
     dot: 'bg-rose-500',
   },
-  fler: {
-    label: 'Fler',
-    color: 'bg-pink-50 text-pink-700 border-pink-200',
-    dot: 'bg-pink-500',
-  },
   tipcars: {
     label: 'TipCars',
     color: 'bg-slate-50 text-slate-700 border-slate-200',

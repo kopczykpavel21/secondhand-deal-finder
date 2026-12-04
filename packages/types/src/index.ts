@@ -6,7 +6,6 @@ export type Source =
   | 'vinted'
   | 'facebook'
   | 'aukro'
-  | 'fler'
   | 'mock'
   | 'willhaben'
   | 'kleinanzeigen'
@@ -51,7 +50,7 @@ export interface NormalizedListing {
    * a path joined with " > " where the source exposes one (Aukro:
    * "Modelářství > Modely automobilů > …"), a single name otherwise (Sbazar:
    * "Náhradní díly a příslušenství"), or the site section (Bazoš: "auto").
-   * Undefined/null when the source does not expose it (Vinted, Fler).
+   * Undefined/null when the source does not expose it (Vinted).
    * Used by the listing-kind filter to hide parts, toys and accessories.
    */
   category?: string | null;

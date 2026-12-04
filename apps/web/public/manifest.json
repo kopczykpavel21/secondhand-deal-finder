@@ -1,7 +1,7 @@
 {
   "name": "Secondhand Deal Finder",
   "short_name": "Deal Finder",
-  "description": "Najdeme nejlepší nabídky napříč bazary – Bazoš, Vinted, Aukro, Fler.",
+  "description": "Najdeme nejlepší nabídky napříč bazary – Bazoš, Sbazar, Vinted, Aukro.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

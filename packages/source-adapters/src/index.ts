@@ -4,7 +4,6 @@ export { SbazarAdapter } from './sbazar/index.js';
 export { VintedAdapter } from './vinted/index.js';
 export { FacebookAdapter } from './facebook/index.js';
 export { AukroAdapter } from './aukro/index.js';
-export { FlerAdapter } from './fler/index.js';
 export { MockAdapter } from './mock/index.js';
 export { WillhabenAdapter } from './willhaben/index.js';
 export { KleinanzeigeAdapter } from './kleinanzeigen/index.js';

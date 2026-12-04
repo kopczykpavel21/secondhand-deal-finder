@@ -178,7 +178,7 @@ export function scoreListings(
       : listings.map((l) => l.price).filter((p): p is number => p !== null && p > 0);
 
   // Filter out listings with near-zero relevance — these are structurally
-  // unrelated results (e.g. Fler returning fashion items for "Skoda Octavia").
+  // unrelated results (e.g. Vinted returning fashion items for "Skoda Octavia").
   const RELEVANCE_GATE = 0.1;
   const filteredListings = listings.filter((_, i) => relevanceScores[i] >= RELEVANCE_GATE);
   const filteredRelevance = relevanceScores.filter((s) => s >= RELEVANCE_GATE);
