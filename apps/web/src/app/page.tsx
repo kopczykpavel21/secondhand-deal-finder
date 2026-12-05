@@ -327,16 +327,25 @@ export default function HomePage() {
             </a>
           ))}
         </div>
-        <p>Secondhand Deal Finder · MVP · Data ze třetích stran, pouze pro informaci</p>
+        <p>
+          Secondhand Deal Finder · MVP · Data ze třetích stran, pouze pro informaci ·{' '}
+          <button onClick={() => setFeedbackOpen(true)} className="underline hover:text-brand-600">
+            Zpětná vazba
+          </button>
+        </p>
       </footer>
 
-      {/* Floating feedback button */}
+      {/* Floating feedback button — on phones a small icon-only circle at the
+          bottom left, where it only overlaps listing photos (scores, prices and
+          links sit on the right); the labelled pill, bottom right, from sm up. */}
       <button
         onClick={() => setFeedbackOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-full shadow-lg text-sm font-medium text-slate-600 hover:border-brand-400 hover:text-brand-600 hover:shadow-xl transition-all"
+        aria-label="Zpětná vazba"
+        title="Zpětná vazba"
+        className="fixed bottom-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-40 flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 bg-white/90 sm:bg-white backdrop-blur border border-slate-200 rounded-full shadow-md sm:shadow-lg text-sm font-medium text-slate-600 hover:border-brand-400 hover:text-brand-600 hover:shadow-xl transition-all"
       >
-        <span className="text-base">💬</span>
-        Zpětná vazba
+        <span className="text-base" aria-hidden="true">💬</span>
+        <span className="hidden sm:inline">Zpětná vazba</span>
       </button>
 
       {/* Feedback modal */}
