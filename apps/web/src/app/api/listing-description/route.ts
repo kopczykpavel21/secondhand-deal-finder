@@ -82,6 +82,19 @@ function extractGeneric(html: string): string | null {
   return meta(html, 'og:description') ?? meta(html, 'twitter:description') ?? meta(html, 'description');
 }
 
+/**
+ * Seznam (Sbazar) answers a browser-like request with a 302 to login.seznam.cz,
+ * which only sets a cookie and sends the request back with ?noredirect=1. The
+ * safe fetch refuses that off-list hop, so ask for the no-redirect page directly.
+ */
+function withoutSeznamLoginBounce(rawUrl: string): string {
+  const u = new URL(rawUrl);
+  if (u.hostname === 'sbazar.cz' || u.hostname.endsWith('.sbazar.cz')) {
+    u.searchParams.set('noredirect', '1');
+  }
+  return u.toString();
+}
+
 export async function GET(req: NextRequest) {
   const url = req.nextUrl.searchParams.get('url');
   const source = req.nextUrl.searchParams.get('source') ?? '';
@@ -98,7 +111,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const res = await fetchAllowedListingPage(url, allowed, {
+    const res = await fetchAllowedListingPage(withoutSeznamLoginBounce(url), allowed, {
       headers: FETCH_HEADERS,
       signal: AbortSignal.timeout(12_000),
     });
