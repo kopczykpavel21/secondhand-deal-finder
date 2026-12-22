@@ -9,6 +9,7 @@ import {
   getSearchCache,
   getSearchJobResult,
   getSearchJobState,
+  isSearchJobUnclaimed,
   isWorkerSearchEnabled,
   readSearchJobEvents,
 } from '@sdf/platform';
@@ -133,7 +134,8 @@ export async function GET(req: NextRequest) {
   const stream = new ReadableStream({
     async start(controller) {
       let cursor = 0;
-      const deadline = Date.now() + Number(process.env.SEARCH_STREAM_WAIT_MS ?? 65_000);
+      const startedAt = Date.now();
+      const deadline = startedAt + Number(process.env.SEARCH_STREAM_WAIT_MS ?? 65_000);
       try {
         while (Date.now() < deadline) {
           const events = await readSearchJobEvents(job.jobId, cursor);
@@ -154,6 +156,15 @@ export async function GET(req: NextRequest) {
           const state = await getSearchJobState(job.jobId);
           if (state?.status === 'failed') {
             controller.enqueue(sseChunk({ type: 'error', message: state.error ?? 'Worker search failed' }));
+            return;
+          }
+
+          // No worker is answering: search inline rather than time out.
+          if (isSearchJobUnclaimed(state, startedAt)) {
+            console.warn(`[api/search/stream] job ${job.jobId} unclaimed, searching inline`);
+            for await (const event of inlineCoordinator.searchStream(searchRequest)) {
+              controller.enqueue(sseChunk(event));
+            }
             return;
           }
 

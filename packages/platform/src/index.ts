@@ -47,6 +47,7 @@ export {
   enqueueSearchJob,
   getSearchJobResult,
   getSearchJobState,
+  isSearchJobUnclaimed,
   isWorkerSearchEnabled,
   markSearchJobFailed,
   readSearchJobEvents,

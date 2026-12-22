@@ -25,6 +25,10 @@ export interface SearchJobState {
 }
 
 const JOB_TTL_MS = Number(process.env.SEARCH_JOB_TTL_MS ?? 15 * 60 * 1_000);
+/** How long a web request waits for a worker to pick its job up before searching inline. */
+const CLAIM_TIMEOUT_MS = Number(process.env.SEARCH_WORKER_CLAIM_TIMEOUT_MS ?? 4_000);
+/** Nobody is waiting for a queued job older than this, so workers drop it. */
+const MAX_QUEUE_AGE_MS = Number(process.env.SEARCH_JOB_MAX_QUEUE_AGE_MS ?? 2 * 60 * 1_000);
 
 function cacheHash(cacheKey: string): string {
   return createHash('sha1').update(cacheKey).digest('hex');
@@ -120,14 +124,32 @@ export async function enqueueSearchJob(
   return payload;
 }
 
+/**
+ * True when no worker has picked the job up in time (worker down or saturated).
+ * Callers should then run the search inline instead of waiting for a timeout.
+ */
+export function isSearchJobUnclaimed(state: SearchJobState | null, waitingSince: number): boolean {
+  if (state && state.status !== 'queued') return false;
+  return Date.now() - waitingSince >= CLAIM_TIMEOUT_MS;
+}
+
 export async function claimSearchJob(market: MarketId): Promise<SearchJobPayload | null> {
   const redis = await getRedisClient();
   if (!redis) return null;
 
-  const raw = await redis.lPop(queueKey(market));
-  if (!raw) return null;
+  let payload: SearchJobPayload;
+  for (;;) {
+    const raw = await redis.lPop(queueKey(market));
+    if (!raw) return null;
 
-  const payload = JSON.parse(raw) as SearchJobPayload;
+    payload = JSON.parse(raw) as SearchJobPayload;
+    if (Date.now() - Date.parse(payload.createdAt) <= MAX_QUEUE_AGE_MS) break;
+
+    // Left over from an outage: skip it so new searches are not stuck behind it.
+    const activeKey = activeJobKey(payload.market, payload.cacheKey);
+    if ((await redis.get(activeKey)) === payload.jobId) await redis.del(activeKey);
+  }
+
   const state: SearchJobState = {
     jobId: payload.jobId,
     market: payload.market,

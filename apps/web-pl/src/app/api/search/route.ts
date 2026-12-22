@@ -9,6 +9,7 @@ import {
   getSearchCache,
   getSearchJobResult,
   getSearchJobState,
+  isSearchJobUnclaimed,
   isWorkerSearchEnabled,
 } from '@sdf/platform';
 
@@ -49,7 +50,8 @@ function clientIdentifier(req: NextRequest): string {
 }
 
 async function waitForJobResult(jobId: string, timeoutMs: number): Promise<Awaited<ReturnType<typeof getSearchJobResult>>> {
-  const deadline = Date.now() + timeoutMs;
+  const startedAt = Date.now();
+  const deadline = startedAt + timeoutMs;
   while (Date.now() < deadline) {
     const result = await getSearchJobResult(jobId);
     if (result) return result;
@@ -58,6 +60,9 @@ async function waitForJobResult(jobId: string, timeoutMs: number): Promise<Await
     if (state?.status === 'failed') {
       throw new Error(state.error ?? 'Worker search failed');
     }
+
+    // No worker is answering: return early so the caller searches inline.
+    if (isSearchJobUnclaimed(state, startedAt)) return null;
 
     await new Promise((resolve) => setTimeout(resolve, 500));
   }

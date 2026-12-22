@@ -45,7 +45,9 @@ async function processJob(job: SearchJobPayload): Promise<void> {
   } catch (error) {
     const message = (error as Error).message;
     console.error(`[worker-gr] job ${job.jobId} failed:`, error);
-    await markSearchJobFailed(job, message);
+    await markSearchJobFailed(job, message).catch((err) => {
+      console.error(`[worker-gr] could not record the failure of ${job.jobId}:`, err);
+    });
   }
 }
 
@@ -55,7 +57,13 @@ async function run(): Promise<void> {
 
   while (!shuttingDown) {
     while (active.size < workerConcurrency) {
-      const job = await claimSearchJob('gr');
+      let job: SearchJobPayload | null = null;
+      try {
+        job = await claimSearchJob('gr');
+      } catch (error) {
+        // A dropped Redis connection must not end the loop; retry on the next poll.
+        console.error('[worker-gr] could not claim a job, retrying:', error);
+      }
       if (!job) break;
 
       const task = processJob(job).finally(() => active.delete(task));
@@ -81,5 +89,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 
 run().catch((error) => {
   console.error('[worker-gr] fatal error:', error);
-  process.exitCode = 1;
+  // The open Redis client would keep a dead worker running, so exit explicitly
+  // and let the host restart it.
+  process.exit(1);
 });
